@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NUET Practice — Мини тест</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;max-width:800px;margin:30px auto;padding:0 15px;}
+    .question{margin-bottom:18px;padding:12px;border:1px solid #ddd;border-radius:6px;}
+    button{padding:8px 14px;font-size:16px;}
+    .result{margin-top:20px;padding:12px;border-radius:6px;background:#f4f4f4;}
+  </style>
+</head>
+<body>
+  <h1>NUET Practice — Мини тест</h1>
+  <div id="quiz"></div>
+  <button id="submit">Отправить ответы</button>
+  <div id="output" class="result" style="display:none"></div>
+
+  <script>
+    const questions = [
+      {
+        q: "1) Какой вариант верный: 5 + 7 = ?",
+        options: ["10","12","13","11"],
+        answer: 1
+      },
+      {
+        q: "2) Выберите синоним слова 'important'",
+        options: ["trivial","vital","weak","tiny"],
+        answer: 1
+      },
+      {
+        q: "3) Набор чисел: 2,4,6 — следующее число?",
+        options: ["7","8","9","6"],
+        answer: 1
+      }
+    ];
+
+    const quizDiv = document.getElementById('quiz');
+
+    function renderQuiz(){
+      quizDiv.innerHTML = '';
+      questions.forEach((item, idx) => {
+        const qDiv = document.createElement('div');
+        qDiv.className = 'question';
+        const qTitle = document.createElement('h3');
+        qTitle.textContent = item.q;
+        qDiv.appendChild(qTitle);
+
+        item.options.forEach((opt, i) => {
+          const label = document.createElement('label');
+          label.style.display = 'block';
+          label.style.cursor = 'pointer';
+          const input = document.createElement('input');
+          input.type = 'radio';
+          input.name = 'q'+idx;
+          input.value = i;
+          input.style.marginRight = '8px';
+          label.appendChild(input);
+          label.appendChild(document.createTextNode(opt));
+          qDiv.appendChild(label);
+        });
+
+        quizDiv.appendChild(qDiv);
+      });
+    }
+
+    document.getElementById('submit').addEventListener('click', () => {
+      let score = 0;
+      let answered = 0;
+      questions.forEach((item, idx) => {
+        const sel = document.querySelector('input[name="q'+idx+'"]:checked');
+        if(sel){
+          answered++;
+          if(parseInt(sel.value,10) === item.answer) score++;
+        }
+      });
+
+      const out = document.getElementById('output');
+      out.style.display = 'block';
+      out.innerHTML = `<strong>Результат:</strong> ${score} из ${questions.length}. ` +
+                      <br>Вы ответили на ${answered} вопросов.;
+    });
+
+    renderQuiz();
+  </script>
+</body>
+</html>
